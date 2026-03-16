@@ -1,16 +1,31 @@
-public class Main {
-    public static void main(String[] args) {
+class PalindromeChecker {
 
-        System.out.println("Welcome to Palindrome Checker app");
+    boolean checkPalindrome(String word) {
 
-        String word = "madam";
-        String reversed = "";
+        int start = 0;
+        int end = word.length() - 1;
 
-        for(int i = word.length() - 1; i >= 0; i--) {
-            reversed += word.charAt(i);
+        while(start < end) {
+            if(word.charAt(start) != word.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
         }
 
-        if(word.equals(reversed)) {
+        return true;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        String word = "madam";
+
+        PalindromeChecker checker = new PalindromeChecker();
+
+        if(checker.checkPalindrome(word)) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
