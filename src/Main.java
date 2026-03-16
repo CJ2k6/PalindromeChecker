@@ -1,20 +1,26 @@
 public class Main {
 
-    static boolean isPalindrome(String str, int start, int end) {
-        if(start >= end)
-            return true;
-
-        if(str.charAt(start) != str.charAt(end))
-            return false;
-
-        return isPalindrome(str, start + 1, end - 1);
-    }
-
     public static void main(String[] args) {
 
-        String word = "madam";
+        String word = "A man a plan a canal Panama";
 
-        if(isPalindrome(word, 0, word.length() - 1)) {
+        String cleaned = word.replaceAll("\\s+", "").toLowerCase();
+
+        int start = 0;
+        int end = cleaned.length() - 1;
+
+        boolean isPalindrome = true;
+
+        while(start < end) {
+            if(cleaned.charAt(start) != cleaned.charAt(end)) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
+        }
+
+        if(isPalindrome) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
