@@ -1,13 +1,19 @@
+import java.util.Stack;
+
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Palindrome Checker app");
-
         String word = "madam";
+        Stack<Character> stack = new Stack<>();
+
+        for(int i = 0; i < word.length(); i++) {
+            stack.push(word.charAt(i));
+        }
+
         String reversed = "";
 
-        for(int i = word.length() - 1; i >= 0; i--) {
-            reversed += word.charAt(i);
+        while(!stack.isEmpty()) {
+            reversed += stack.pop();
         }
 
         if(word.equals(reversed)) {
