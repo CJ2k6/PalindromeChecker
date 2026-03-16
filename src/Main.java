@@ -1,16 +1,25 @@
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Palindrome Checker app");
-
         String word = "madam";
-        String reversed = "";
+        Deque<Character> deque = new LinkedList<>();
 
-        for(int i = word.length() - 1; i >= 0; i--) {
-            reversed += word.charAt(i);
+        for(int i = 0; i < word.length(); i++) {
+            deque.add(word.charAt(i));
         }
 
-        if(word.equals(reversed)) {
+        boolean isPalindrome = true;
+
+        while(deque.size() > 1) {
+            if(deque.removeFirst() != deque.removeLast()) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        if(isPalindrome) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
