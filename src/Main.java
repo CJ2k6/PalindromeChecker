@@ -1,16 +1,28 @@
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Palindrome Checker app");
-
         String word = "madam";
-        String reversed = "";
 
-        for(int i = word.length() - 1; i >= 0; i--) {
-            reversed += word.charAt(i);
+        // convert string to char array
+        char[] arr = word.toCharArray();
+
+        int start = 0;
+        int end = arr.length - 1;
+
+        boolean isPalindrome = true;
+
+        // two pointer comparison
+        while(start < end) {
+            if(arr[start] != arr[end]) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
         }
 
-        if(word.equals(reversed)) {
+        // display result
+        if(isPalindrome) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
